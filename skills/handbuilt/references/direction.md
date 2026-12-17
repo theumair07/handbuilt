@@ -8,7 +8,7 @@ These are rules for deciding, not a design to reproduce. What the page looks lik
 
 ## 1. Read the project first
 
-Look through what is already there before deciding or asking anything: CLAUDE.md, brief, brand files, logo, photos, existing pages, notes, the current website. Collect:
+Look through what is already there before deciding or asking anything: the project's instructions file, brief, brand files, logo, photos, existing pages, notes, the current website. Collect:
 
 - What the business does, for whom, and where.
 - Why customers choose it, in its own words.

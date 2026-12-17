@@ -1,9 +1,10 @@
 ---
-name: site
+name: handbuilt
 description: Design and build standards for websites that look made by a professional, not by an AI template. Covers mockups, landing pages and full sites in HTML/CSS, Bricks, Kadence, Elementor or any other builder, plus an automatic page check at five screen sizes. Use when the user asks to design a page, make a mockup, build or rebuild a website, section, header, footer or form, turn a design into a builder page, fix a page that "looks like AI", or says "check this page", "QA the page" or "is it ready to launch". Do not use for text-only content, SEO research or server work.
+license: MIT
 metadata:
   author: Umair Khan
-  version: "1.3.0"
+  version: "2.0.0"
 ---
 
 # Handbuilt
@@ -20,7 +21,7 @@ This skill holds rules, not ready-made designs. The user's instructions decide w
 
 ## Step 1: Read the project and set the direction
 
-Read `references/direction.md` in full and follow it. The project comes first: its CLAUDE.md, brief, brand files, photos and existing pages. Whatever is written there is decided, so do not ask for it again. Ask only for what is missing and would change the design, one question at a time. If the user is not available or wants no questions, choose sensibly and list the assumptions at hand-over.
+Read `references/direction.md` in full and follow it. The project comes first: its instructions file (CLAUDE.md, AGENTS.md or the tool's rules file), brief, brand files, photos and existing pages. Whatever is written there is decided, so do not ask for it again. Ask only for what is missing and would change the design, one question at a time. If the user is not available or wants no questions, choose sensibly and list the assumptions at hand-over.
 
 - Who the visitor is, and the one action they should take.
 - Direction: character, world, and level (clean default, or one special part).
@@ -30,7 +31,7 @@ Read `references/direction.md` in full and follow it. The project comes first: i
 - Content: supplied by the client, or to be written? Supplied text is used exactly as it is. Also logo, photos and contact details.
 - Photo source: the client's own, stock, or AI images. This is the client's choice.
 
-Write the answers in the project's CLAUDE.md under `## Site style`, so every later page matches. For a single mockup with no project around it, a comment at the top of the HTML is enough.
+Write the answers in the project's instructions file (CLAUDE.md, AGENTS.md or the tool's rules file) under `## Site style`, so every later page matches. For a single mockup with no project around it, a comment at the top of the HTML is enough.
 
 ## Step 2: Design
 
@@ -55,9 +56,9 @@ Read `references/build-rules.md`, then only the file for the platform in use:
    `py "<this skill's folder>/scripts/page_check.py" <URL or HTML file> --out "<project>/qa/<page name>" --buttons flat`
 
    Use `--buttons soft3d` when that is the site style. Add `--live` just before launch. It opens the page and moves the mouse over links and buttons. It never clicks or submits.
-2. Hand the screenshots to the `page-checker` agent. Give it the screenshot folder, the script's output, the site style, and the mockup or reference if there is one. It returns a list of problems and edits nothing. If that agent is not available, review the screenshots yourself using the questions in `references/design-rules.md` under "Look at the page".
+2. Get a fresh review of the screenshots. If your tool can start a sub-agent, start one with `references/page-review.md` as its instructions, and give it the screenshot folder, the script's output, the site style, and the mockup or reference if there is one. Choose a strong model, because it judges design. Otherwise review the screenshots yourself by following `references/page-review.md`. The review lists problems and edits nothing.
 3. Fix every FAIL and every problem that is real. A WARN needs a look, not always a change.
-4. Run the check again. One round is fixing plus checking. Stop after 3 rounds and report what is still open. Use the page-checker in the first round, and once more only if the layout changed a lot. Its opinions on taste do not override the direction or the design rules.
+4. Run the check again. One round is fixing plus checking. Stop after 3 rounds and report what is still open. Do the fresh review in the first round, and once more only if the layout changed a lot. Its opinions on taste do not override the direction or the design rules.
 5. Try every interactive part yourself at phone and desktop width: menu, tabs, form fields, sliders. The script does not test them.
 
 If the script cannot run, or the page sits behind a login, say which checks were not done. Never report a check that did not happen.
